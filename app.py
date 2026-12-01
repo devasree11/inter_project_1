@@ -62,6 +62,9 @@ def init_db():
     conn.close()
 
 
+init_db()
+
+
 def login_required(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
@@ -251,5 +254,4 @@ def delete_note(note_id):
 
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True, host="127.0.0.1", port=5000)
